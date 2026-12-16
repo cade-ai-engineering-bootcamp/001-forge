@@ -5,8 +5,10 @@
 - **Review date:** 2026-12-16
 - **Runtime source commit:** `cab63f5e9feaad6142c06d4b83ed3b28aa5c428d`
 - **Feature 9.2 audit baseline:** `62a8137`
+- **Feature 9.3 materials baseline:** `09e8d5e`
 - **Review branch:** `feature/step-9-graduation-review`
-- **Current result:** Features 9.1 and 9.2 passed; Feature 9.3 remains pending
+- **Current result:** Features 9.1, 9.2, and 9.3 passed locally; fresh Step 9
+  pull-request CI and merge remain pending
 
 This document collects the final engineering evidence for Forge. A passing
 command is recorded only when its expected behavior was observed. Environmental
@@ -220,10 +222,249 @@ workflow, architecture, decision, and operator-documentation file.
 
 The repository is internally consistent, its security claims match tested
 controls, and its limitations are explicit. No source, test, dependency,
-lockfile, container, or workflow change was required. The remaining work is
-Feature 9.3's graduation and portfolio material plus fresh CI on the final pull
-request.
+lockfile, container, or workflow change was required. At this audit checkpoint,
+the remaining work was Feature 9.3's graduation and portfolio material plus
+fresh CI on the final pull request.
 
 ## Feature 9.3 — Graduation and Portfolio Materials
 
-Pending separate approval.
+**Result: Passed; final pull-request CI remains pending.** The claims below are
+limited to behavior and evidence recorded in this repository. They do not imply
+a production deployment, universal platform support, or application-specific
+AI capability.
+
+### Graduation Summary
+
+Forge is a reusable Python engineering starter kit for future AI applications.
+It supplies the foundation that those applications need before provider or
+business logic is added: a packaged `src/` layout, reproducible dependencies,
+typed and secret-safe configuration, structured logging, framework-independent
+errors, a minimal FastAPI boundary, automated quality gates, hardened local
+containers, continuous integration, and operating documentation.
+
+The finished implementation is a deliberately small modular monolith with six
+production modules. Its local graduation evidence includes 43 passing unit and
+integration tests, 100% measured statement and branch coverage, a healthy HTTP
+flow, a passing security-oriented container smoke test, a fresh installation
+from an empty dependency cache, and a timed derivative-project milestone of 1
+minute 58 seconds. Hosted CI passed on Ubuntu for the reviewed `main` source
+commit; the final Step 9 pull request must produce fresh hosted evidence.
+
+No graduation-blocking defect was found. The readiness review records six
+non-blocking limitations: recurring macOS editable-install metadata friction,
+mutable container image tags, no separate CI lock-freshness command, limited
+unexpected-error diagnostics, a narrow platform matrix, and deferred advanced
+security and production operations. These limitations are visible in the
+classified findings above and are not represented as completed capabilities.
+
+### Evidence-Based Resume Bullets
+
+- Designed and built a reusable Python 3.14 engineering starter kit with uv,
+  typed Pydantic settings, secret-safe structured logging, framework-independent
+  errors, and an injectable FastAPI application factory.
+- Established Black, Ruff, strict MyPy, Pytest, and branch-coverage gates,
+  reaching 43 passing unit and integration tests with 100% measured statement
+  and branch coverage.
+- Built and verified a multi-stage container that runs as a non-root user, uses
+  a read-only root filesystem under Compose, drops Linux capabilities, and
+  passes automated health, content, identity, and security assertions.
+- Created a least-privilege GitHub Actions pipeline with frozen dependency
+  synchronization, immutable action references, protected credentials, and the
+  same formatting, linting, typing, test, and coverage gates used locally.
+- Demonstrated reuse by creating and validating an independent derivative in 1
+  minute 58 seconds, then repeated clean installation from an empty uv cache in
+  5.30 seconds on the documented macOS arm64 review host.
+
+The timing bullets must retain their host and test conditions. They are measured
+examples, not guarantees for every network, computer, or derivative project.
+
+### Portfolio Case-Study Outline
+
+1. **Problem:** AI prototypes often begin with provider code before they have
+   reproducible environments, safe configuration, test discipline, or an
+   operable runtime foundation.
+2. **Constraints:** Complete a reusable foundation without adding an LLM,
+   database, authentication, cloud deployment, or speculative abstraction.
+3. **Architecture:** Show the modular-monolith diagram and explain why
+   configuration and errors remain independent from FastAPI while the API
+   module owns HTTP composition.
+4. **Engineering decisions:** Discuss uv and the lockfile, the `src/` layout,
+   Black/Ruff responsibility separation, strict typing, fresh settings,
+   structured redaction, application errors, and the application factory.
+5. **Delivery controls:** Show the local gates, 43-test suite, 100% measured
+   coverage, least-privilege CI, multi-stage image, non-root execution, and
+   Compose hardening.
+6. **Reuse proof:** Present the clean-room installation and 1 minute 58 second
+   derivative exercise, including the exact scope and machine limitations.
+7. **Readiness review:** Explain the six classified limitations and why none
+   blocks the approved starter-kit use case.
+8. **Outcome:** A documented, tested foundation that a future AI application
+   can extend without rewriting its engineering baseline.
+
+Useful supporting links are the [architecture overview](architecture/overview.md),
+[decision record](DECISIONS.md), [reuse validation](REUSE_VALIDATION.md), and
+this graduation review.
+
+### Three-to-Five-Minute Demo Outline
+
+| Time | Demonstration | Talking point |
+| --- | --- | --- |
+| 0:00–0:30 | State the problem and scope | Forge is the engineering foundation, not an AI product or deployed service. |
+| 0:30–1:00 | Show `src/forge`, `tests`, `pyproject.toml`, and `uv.lock` | The repository separates production code, tests, policy, and exact resolution data. |
+| 1:00–1:35 | Run `uv sync --frozen` and import `forge` | A documented command recreates the locked development environment and installed package. |
+| 1:35–2:10 | Start `uv run uvicorn forge.main:app` and request `/health` | The same settings and factory produce the local ASGI runtime and typed health contract. |
+| 2:10–2:50 | Run `uv run pytest` and show the quality commands | Behavior, types, style, and the 90% coverage floor are automated; the observed result is 43 tests and 100%. |
+| 2:50–3:30 | Show `Dockerfile`, `compose.yaml`, and the smoke script result | The runtime is minimal, non-root, health-checked, and constrained by Compose. |
+| 3:30–4:10 | Show the GitHub Actions workflow and green run | Hosted CI repeats the local gates with least privilege and pinned actions. |
+| 4:10–4:40 | Show the architecture diagram and reuse evidence | Framework-independent foundations support later HTTP, CLI, worker, or scheduled-process entry points. |
+| 4:40–5:00 | Close with limitations and next use | Name the known limits; add application features in a derivative rather than expanding Forge. |
+
+If time is limited, use previously captured container and CI results instead of
+waiting for a fresh image build during the recording. Do not describe a result
+as live unless it was actually run in that demonstration.
+
+### Interview Questions and Model Answers
+
+#### 1. What problem does Forge solve?
+
+Forge removes the repeated engineering setup that normally surrounds a new
+Python AI application. It standardizes packaging, dependencies, configuration,
+logging, errors, testing, an HTTP boundary, containers, CI, and documentation,
+while intentionally leaving provider and business choices to the derivative.
+
+#### 2. Why use a small modular monolith?
+
+The project needs clear responsibilities but not distributed-system overhead.
+Six focused modules make dependency direction visible and testing simple. The
+application can be split later only if real scaling or ownership boundaries
+justify the operational cost.
+
+#### 3. Why use a `src/` layout and build the package?
+
+The layout prevents tests from succeeding merely because the repository root
+is importable. Installing the distribution makes local execution and tests use
+the same `forge` package boundary that consumers use.
+
+#### 4. Why uv, and what is the difference between the lock checks?
+
+uv manages Python, the environment, dependencies, and the lockfile through one
+fast tool. `uv lock --check` verifies that the lockfile is current for project
+metadata; `uv sync --frozen` installs exactly from the existing lockfile without
+updating it. The audit runs both, while CI currently runs the frozen sync only.
+
+#### 5. How is configuration kept safe and testable?
+
+Pydantic Settings validates environment input into typed values. Secret fields
+use `SecretStr`, local dotenv loading is controlled, and each call can create a
+fresh settings instance. Tests isolate environment state and verify defaults,
+overrides, failures, and masked representations.
+
+#### 6. How does logging protect sensitive data?
+
+The logging pipeline recursively redacts values whose structured keys match the
+documented sensitive names, for both structlog and standard-library records.
+Configuration is idempotent and supports human or JSON output. It cannot infer
+secrets embedded in arbitrary prose, so callers must not place secrets in free-
+form messages.
+
+#### 7. Why are application errors independent from FastAPI?
+
+Domain-facing errors carry stable codes, safe public messages, and separate
+internal detail without importing an HTTP framework. The API adapter chooses
+status codes and response shapes. A CLI or worker can therefore reuse the same
+errors with a different presentation boundary.
+
+#### 8. What does 100% coverage prove, and what does it not prove?
+
+It proves every measured statement and branch in the current six production
+modules was exercised by the 43-test suite. It does not prove the absence of
+bugs, complete security, every platform, or real production traffic. That is
+why HTTP, container, clean-room, documentation, and readiness checks also exist.
+
+#### 9. What are the most important container controls?
+
+The image uses multiple stages and an allowlisted context so build tooling and
+development files stay out of the runtime. The process runs as UID/GID 10001,
+and Compose adds a read-only root filesystem, constrained temporary storage,
+dropped capabilities, no privilege escalation, localhost-only publishing, and
+a health check.
+
+#### 10. How does CI balance reproducibility and security?
+
+CI selects explicit uv, Python, and Ubuntu versions, performs a frozen sync,
+and runs the same quality gates used locally. Repository permission is read-
+only, checkout credentials are not persisted, external actions use full commit
+SHAs, and timeout and concurrency controls bound execution. Container tags and
+the absence of a separate lock-freshness step remain documented limitations.
+
+#### 11. What evidence supports the reuse claim?
+
+One timed macOS arm64 exercise reached a working derivative milestone in 1
+minute 58 seconds, and a later isolated archive with an empty uv cache installed
+all locked dependencies and returned a healthy response. These are reproducible
+examples under documented conditions, not universal timing guarantees.
+
+#### 12. What would you improve next?
+
+For Forge itself, I would prioritize a CI lock-freshness check, immutable image
+digests, structured logging for unexpected boundary failures, a compatibility
+matrix, hosted container checks, and vulnerability or SBOM automation. Provider
+integration, data storage, authentication, deployment, and observability belong
+in a derivative application unless Forge's approved scope changes.
+
+### Separated Future Improvements
+
+These items are candidates, not current Forge capabilities and not required to
+graduate Project 001.
+
+#### Foundation hardening
+
+- Add `uv lock --check` as a distinct CI governance gate.
+- Pin container inputs by immutable digest and document the update process.
+- Emit structured internal diagnostics and correlation data for unexpected
+  boundary failures without changing safe client responses.
+- Test a deliberate operating-system and Python compatibility matrix.
+- Run the container smoke test in hosted CI.
+- Add dependency and image vulnerability scanning plus SBOM generation.
+
+#### Derivative application capabilities
+
+- Add an LLM provider and model-selection policy.
+- Add persistence, migrations, and data lifecycle rules.
+- Add authentication, authorization, and rate limiting.
+- Add cloud deployment, metrics, tracing, alerts, and operational objectives.
+
+#### Developer convenience
+
+- Add an automated project-renaming or generation workflow.
+- Add opt-in pre-commit hooks.
+- Evaluate PyPI publishing if Forge becomes a versioned package rather than a
+  repository template.
+
+### Evidence Guardrails
+
+The repository supports claims that Forge is reusable, packaged, typed,
+tested, documented, containerized, and checked by CI. It supports the exact
+test, coverage, timing, platform, and security-control observations recorded in
+this review.
+
+It does **not** support claims that Forge is production-deployed, universally
+portable, fully secure or compliant, load-tested, authenticated, backed by a
+database, integrated with an AI provider, or guaranteed to start in under 10
+minutes on every machine.
+
+### Project-Owner Knowledge Sign-Off
+
+The project owner confirmed these items personally on 2026-12-16; automated
+evidence alone cannot prove understanding.
+
+- [x] I can identify every major file or directory and explain its
+  responsibility.
+- [x] I can explain the architecture and trace configuration, startup, a
+  request, an expected error, and an unexpected error through the system.
+- [x] I can justify the required dependencies and the major tradeoffs recorded
+  in the decision log.
+
+Feature 9.3 and all 31 planned project features are complete. Final hosted
+acceptance requires fresh passing CI on the Step 9 pull request and merge to
+`main`.

@@ -62,5 +62,8 @@ and this project intends to follow [Semantic Versioning](https://semver.org/).
 - Engineering-readiness audit covering architecture, secret safety, reliability,
   portability, documentation accuracy, classified limitations, and deferred
   enhancements.
+- Evidence-based graduation summary, resume bullets, portfolio case-study and
+  demo outlines, interview preparation, claim guardrails, owner sign-off, and
+  clearly separated future improvements.
 
 [Unreleased]: https://github.com/cade-ai-engineering-bootcamp/001-forge/commits/main

@@ -1138,3 +1138,42 @@ minimized and an optional enhancement is not allowed to derail delivery.
 - Classify each finding as a defect, known limitation, or deferred enhancement.
 - Record why a limitation does or does not block the stated use case.
 - Keep evidence-based future work separate from the completed scope.
+
+## Evidence-Based Portfolio Claims
+
+### Simple Explanation
+
+A portfolio claim is like a label on a science project: it should say exactly
+what was built and measured, not what might be possible someday.
+
+### Why It Exists
+
+Strong engineering work can lose credibility when a resume, demo, or interview
+turns a local test into a universal guarantee. Evidence boundaries make a claim
+both more trustworthy and easier to defend under detailed questions.
+
+### Professional Use
+
+Teams connect public claims to source commits, automated checks, measured
+environments, and documented limitations. They distinguish a tested control
+from a deployed service and a reusable foundation from a completed product.
+
+### Common Mistakes
+
+- Calling a local container image a production deployment
+- Presenting one host's timing as a universal performance guarantee
+- Treating 100% coverage as proof that no bugs or security issues exist
+- Listing deferred authentication, observability, or AI integration as current
+  features
+- Hiding known limitations during a demo or interview
+- Memorizing tool names without understanding their separate responsibilities
+
+### Best Practices
+
+- Preserve exact counts, versions, platforms, commands, and observed results.
+- State the scope and exclusions before presenting technical depth.
+- Pair every impressive metric with what it does and does not prove.
+- Use limitations to demonstrate judgment rather than disguising them.
+- Separate foundation improvements from derivative product features.
+- Require the project owner to explain the architecture and dependencies in
+  their own words before claiming graduation.

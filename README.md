@@ -8,10 +8,10 @@ need without introducing model-provider integrations or application-specific
 business logic.
 
 > [!NOTE]
-> Forge is under active development. The reproducible environment and project
-> governance, quality gates, FastAPI boundary, and production container image
-> are available now, together with Docker Compose and continuous integration.
-> Documentation and reuse validation remain in progress.
+> Forge's scoped implementation, documentation, and local engineering review
+> are complete on the Step 9 branch, including project-owner knowledge
+> sign-off. Final hosted acceptance requires fresh pull-request CI and merge to
+> `main`.
 
 ## Project Goals
 
