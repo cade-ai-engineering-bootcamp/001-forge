@@ -10,8 +10,9 @@ business logic.
 > [!NOTE]
 > Forge's scoped implementation, documentation, and local engineering review
 > are complete on the Step 9 branch, including project-owner knowledge
-> sign-off. Final hosted acceptance requires fresh pull-request CI and merge to
-> `main`.
+> sign-off. [Pull request #10](https://github.com/cade-ai-engineering-bootcamp/001-forge/pull/10)
+> passed its hosted CI run and was squash-merged to `main`, completing Project
+> 001's graduation acceptance.
 
 ## Project Goals
 

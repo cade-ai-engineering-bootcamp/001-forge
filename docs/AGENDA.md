@@ -18,9 +18,11 @@ specific AI or business logic.
 - **Estimated work sessions:** 6–7
 - **Overall progress:** 100% (31 of 31 features complete)
 - **Completed steps:** Step 0 — Planning and Governance; Step 1 — Python Project Foundation; Step 2 — Local Quality and Test Harness; Step 3 — Typed Configuration and Secret Safety; Step 4 — Structured Logging and Error Conventions; Step 5 — FastAPI-Ready Application Boundary; Step 6 — Containerization; Step 7 — Continuous Integration; Step 8 — Documentation and Reuse Validation; Step 9 — Graduation Review
-- **Current step:** Step 9 — Complete; final hosted acceptance pending
+- **Current step:** Project complete — graduated through pull request #10
 - **Current feature:** None — all planned features are complete
-- **Estimated remaining focused time:** Final pull-request CI, merge, and local synchronization
+- **Estimated remaining focused time:** None
+- **Final hosted acceptance:** Pull request #10 passed CI and was squash-merged
+  to `main` as `e67bb36`
 
 ## Completed Work
 
@@ -67,7 +69,7 @@ specific AI or business logic.
 ## Remaining Work
 
 - [x] Complete Step 9 and the graduation review.
-- [ ] Obtain fresh passing CI on the Step 9 pull request, merge it to `main`,
+- [x] Obtain fresh passing CI on the Step 9 pull request, merge it to `main`,
   and synchronize the local repository.
 - [x] Verify all local, container, and CI quality gates.
 - [x] Demonstrate that a new project can start from Forge in under 10 minutes.

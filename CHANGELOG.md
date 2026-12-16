@@ -65,5 +65,7 @@ and this project intends to follow [Semantic Versioning](https://semver.org/).
 - Evidence-based graduation summary, resume bullets, portfolio case-study and
   demo outlines, interview preparation, claim guardrails, owner sign-off, and
   clearly separated future improvements.
+- Final graduation acceptance record for pull request #10, its successful
+  hosted CI run, and the squash merge to `main`.
 
 [Unreleased]: https://github.com/cade-ai-engineering-bootcamp/001-forge/commits/main
