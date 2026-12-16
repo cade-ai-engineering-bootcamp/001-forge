@@ -1100,3 +1100,41 @@ rerun the unchanged acceptance check after the dependency becomes available.
 - Allow a bounded retry only after the failed external dependency is understood.
 - Keep unresolved findings visible for the engineering-readiness review.
 - Require the final pull request to produce fresh hosted CI evidence.
+
+## Engineering Readiness Reviews and Finding Classification
+
+### Simple Explanation
+
+A test answers whether one expected behavior works. A readiness review asks a
+bigger question: whether the whole project is understandable, safe enough for
+its stated job, honest about its limits, and ready for someone else to use.
+
+### Why It Exists
+
+Green checks can coexist with unclear boundaries, hidden security assumptions,
+mutable build inputs, inaccurate instructions, or unsupported claims. A final
+audit connects implementation evidence to architecture and operating promises.
+
+### Professional Use
+
+Teams inspect code, configuration, artifacts, workflows, documentation, and
+history together. They classify findings before acting so a real defect is not
+minimized and an optional enhancement is not allowed to derail delivery.
+
+### Common Mistakes
+
+- Treating every missing enterprise feature as a release-blocking defect
+- Treating every passing test as proof that security and documentation are done
+- Hiding a limitation because a workaround exists
+- Mixing future improvements into the audit implementation
+- Claiming that version tags provide the immutability of content digests
+- Confusing safe client errors with sufficient internal diagnostics
+
+### Best Practices
+
+- Compare implemented dependency direction with the architecture diagram.
+- Trace secrets through configuration, logging, errors, Git, and artifacts.
+- Check both positive controls and explicitly unsupported capabilities.
+- Classify each finding as a defect, known limitation, or deferred enhancement.
+- Record why a limitation does or does not block the stated use case.
+- Keep evidence-based future work separate from the completed scope.

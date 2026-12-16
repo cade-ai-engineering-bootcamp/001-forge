@@ -513,7 +513,9 @@ and implement the image health check with Python's standard library.
 - The final image contains neither uv nor the source repository layout.
 - Runtime configuration remains external to the immutable image.
 - The health check adds no operating-system package.
-- Base-image and uv tags must be updated deliberately during maintenance.
+- The selected image tags make intended versions visible, but tags remain
+  mutable upstream; digest pinning would be required for byte-identical image
+  source resolution.
 
 <a id="decision-015"></a>
 ## Decision 015 — Keep Local Compose Execution Immutable and Least-Privilege

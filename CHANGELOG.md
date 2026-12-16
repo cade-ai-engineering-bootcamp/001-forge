@@ -59,5 +59,8 @@ and this project intends to follow [Semantic Versioning](https://semver.org/).
 - Graduation-review evidence covering reproducible setup, local quality gates,
   the HTTP health flow, container security checks, clean-room reuse, and hosted
   continuous integration.
+- Engineering-readiness audit covering architecture, secret safety, reliability,
+  portability, documentation accuracy, classified limitations, and deferred
+  enhancements.
 
 [Unreleased]: https://github.com/cade-ai-engineering-bootcamp/001-forge/commits/main
