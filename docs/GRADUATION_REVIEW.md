@@ -7,8 +7,11 @@
 - **Feature 9.2 audit baseline:** `62a8137`
 - **Feature 9.3 materials baseline:** `09e8d5e`
 - **Review branch:** `feature/step-9-graduation-review`
-- **Current result:** Features 9.1, 9.2, and 9.3 passed locally; fresh Step 9
-  pull-request CI and merge remain pending
+- **Final acceptance PR:** [#10](https://github.com/cade-ai-engineering-bootcamp/001-forge/pull/10)
+- **Final CI run:** [49890874747](https://github.com/cade-ai-engineering-bootcamp/001-forge/actions/runs/49890874747)
+- **Graduation commit on `main`:** `e67bb36ade69ddd49303bc82f94224634bbb88e8`
+- **Current result:** Passed — all 31 features, owner sign-off, hosted CI, and
+  merge acceptance are complete
 
 This document collects the final engineering evidence for Forge. A passing
 command is recorded only when its expected behavior was observed. Environmental
@@ -118,8 +121,9 @@ GitHub Actions run
 passed for the exact source commit on `main`. It completed frozen dependency
 synchronization, Black, Ruff, MyPy, Pytest, and coverage on Ubuntu 24.04.
 
-The final Step 9 pull request must still pass its own hosted CI run before the
-project can be declared graduated.
+At the Feature 9.1 checkpoint, the final Step 9 pull request still needed its
+own hosted CI run before graduation. Pull request #10 later supplied that
+passing evidence.
 
 ### Feature 9.1 Conclusion
 
@@ -228,10 +232,9 @@ fresh CI on the final pull request.
 
 ## Feature 9.3 — Graduation and Portfolio Materials
 
-**Result: Passed; final pull-request CI remains pending.** The claims below are
-limited to behavior and evidence recorded in this repository. They do not imply
-a production deployment, universal platform support, or application-specific
-AI capability.
+**Result: Passed.** The claims below are limited to behavior and evidence
+recorded in this repository. They do not imply a production deployment,
+universal platform support, or application-specific AI capability.
 
 ### Graduation Summary
 
@@ -247,8 +250,9 @@ production modules. Its local graduation evidence includes 43 passing unit and
 integration tests, 100% measured statement and branch coverage, a healthy HTTP
 flow, a passing security-oriented container smoke test, a fresh installation
 from an empty dependency cache, and a timed derivative-project milestone of 1
-minute 58 seconds. Hosted CI passed on Ubuntu for the reviewed `main` source
-commit; the final Step 9 pull request must produce fresh hosted evidence.
+minute 58 seconds. Hosted CI passed on Ubuntu for the reviewed source commit,
+and the final Step 9 pull request produced a second successful hosted run before
+merge.
 
 No graduation-blocking defect was found. The readiness review records six
 non-blocking limitations: recurring macOS editable-install metadata friction,
@@ -465,6 +469,6 @@ evidence alone cannot prove understanding.
 - [x] I can justify the required dependencies and the major tradeoffs recorded
   in the decision log.
 
-Feature 9.3 and all 31 planned project features are complete. Final hosted
-acceptance requires fresh passing CI on the Step 9 pull request and merge to
-`main`.
+Feature 9.3 and all 31 planned project features are complete. Pull request #10
+passed hosted CI and was squash-merged to `main`, completing final hosted
+acceptance.
