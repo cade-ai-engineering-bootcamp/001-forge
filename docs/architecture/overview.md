@@ -192,7 +192,12 @@ capabilities it does not yet have.
 - Docker validation is local and is not part of hosted CI.
 - `uv sync --frozen` treats `uv.lock` as the source of truth and does not verify
   that it reflects newer dependency edits in `pyproject.toml`; `uv lock --check`
-  performs that freshness check.
+  performs that freshness check, but is not currently a hosted CI step.
+- The Dockerfile frontend, Python base image, and uv image use explicit version
+  tags rather than immutable digests, so separate builds are not guaranteed to
+  resolve byte-identical upstream image content.
+- The catch-all HTTP handler protects clients with a generic response but does
+  not itself emit a structured diagnostic log for the unexpected exception.
 - The macOS editable-install hidden-flag workaround is operational guidance, not
   a cross-platform guarantee.
 - Clean-room reuse was measured on one macOS arm64 host; the result does not

@@ -8,10 +8,10 @@ need without introducing model-provider integrations or application-specific
 business logic.
 
 > [!NOTE]
-> Forge is under active development. The reproducible environment and project
-> governance, quality gates, FastAPI boundary, and production container image
-> are available now, together with Docker Compose and continuous integration.
-> Documentation and reuse validation remain in progress.
+> Forge's scoped implementation, documentation, and local engineering review
+> are complete on the Step 9 branch, including project-owner knowledge
+> sign-off. Final hosted acceptance requires fresh pull-request CI and merge to
+> `main`.
 
 ## Project Goals
 
@@ -497,6 +497,7 @@ section lists CI behavior; do not skip or weaken a gate to obtain a green run.
 │   │   └── overview.md   # System structure, flows, boundaries, and limits
 │   ├── AGENDA.md         # Scope, sequence, and completion status
 │   ├── DECISIONS.md      # Architecture decision record
+│   ├── GRADUATION_REVIEW.md  # Final validation and review evidence
 │   ├── JOURNAL.md        # Chronological implementation evidence
 │   ├── LEARNINGS.md      # Concepts, mistakes, and best practices
 │   └── REUSE_VALIDATION.md  # Timed clean-room evidence
@@ -529,6 +530,7 @@ to be installed before it can be imported reliably.
 
 - [`docs/architecture/overview.md`](docs/architecture/overview.md) — system structure, boundaries, flows, and limitations
 - [`docs/REUSE_VALIDATION.md`](docs/REUSE_VALIDATION.md) — timed clean-room setup and validation evidence
+- [`docs/GRADUATION_REVIEW.md`](docs/GRADUATION_REVIEW.md) — final validation evidence and graduation-review status
 - [`docs/AGENDA.md`](docs/AGENDA.md) — scope, sequence, status, and acceptance criteria
 - [`docs/JOURNAL.md`](docs/JOURNAL.md) — chronological work-session record
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — architectural decision record

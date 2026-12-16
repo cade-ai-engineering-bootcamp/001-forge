@@ -1114,3 +1114,144 @@ container check.
 Review Feature 9.1 — Run the complete functional and quality validation suite.
 Create the Step 9 branch only after Step 8 is reviewed and merged. Do not begin
 Feature 9.1 without separate approval.
+
+## 2026-12-16 — Feature 9.1: Complete Validation Suite
+
+### Session Goal
+
+Revalidate the finished Forge foundation across every required execution
+boundary and preserve evidence suitable for the final graduation decision.
+
+### Work Completed
+
+- Verified uv 0.12.3, Python 3.14.7, lockfile freshness, and frozen dependency
+  synchronization.
+- Passed Black, Ruff, MyPy, 43 tests, and the 90% coverage gate with measured
+  coverage of 100%.
+- Started the local ASGI entry point, received the exact health response and
+  HTTP 200, confirmed the access log, and shut the process down cleanly.
+- Validated Docker Engine 29.6.2, Docker Compose v5.3.1, the Compose model, and
+  every assertion in the container smoke test.
+- Exported the committed project to a temporary clean-room directory, used an
+  empty uv cache, installed all locked packages, imported Forge, and received a
+  healthy HTTP response.
+- Confirmed the latest `main` CI run passed for the exact reviewed source
+  commit.
+- Added `docs/GRADUATION_REVIEW.md` as the single evidence record for Step 9.
+
+### Friction and Resolution
+
+- The original `.venv` contained macOS-hidden `.pth` files. Applied the
+  existing documented `chflags -R nohidden .venv` repair and reran the import
+  and full test gate successfully. The flag recurred during the final combined
+  gate sequence; applying the same documented repair immediately before Pytest
+  again produced 43 passing tests with 100% coverage.
+- Docker Desktop initially required its normal macOS administrator approval
+  before the daemon became available.
+- The first container build timed out resolving `docker/dockerfile:1`. Pulled
+  that exact standard frontend directly, then used one smoke-test retry, which
+  passed without changing the project or weakening a check.
+- Removed the exact clean-room project and cache directories and confirmed that
+  the smoke-test container and network were absent.
+
+### Scope Notes
+
+- No application source, tests, dependencies, lockfile, container definition,
+  or workflow behavior changed.
+- The final Step 9 pull request must still supply a new hosted CI result.
+- Features 9.2 and 9.3 remain unapproved and have not started.
+
+### Next Starting Point
+
+Review Feature 9.2 — Audit architecture, security, reliability, portability,
+and documentation. Do not begin Feature 9.2 without separate approval.
+
+## 2026-12-16 — Feature 9.2: Engineering Readiness Review
+
+### Session Goal
+
+Audit the finished repository beyond test results and classify every material
+finding without expanding the approved project scope.
+
+### Work Completed
+
+- Reviewed every production module, test, project configuration, container
+  definition, workflow, decision record, architecture section, and operator
+  document.
+- Confirmed the implemented dependency direction matches the modular-monolith
+  design and all 17 accepted decisions.
+- Verified ignore rules, credential-pattern absence, `SecretStr` masking,
+  recursive log redaction, public-safe errors, allowlisted image contents,
+  non-root execution, Compose hardening, and least-privilege CI.
+- Confirmed all 36 installed packages are compatible, shell syntax passes, CI
+  action references are immutable, local documentation links resolve, and no
+  tracked symbolic link can escape the Docker context.
+- Classified portability, supply-chain, dependency-governance, diagnostic-
+  logging, validation-matrix, and deferred security capabilities explicitly.
+- Corrected the container decision wording to acknowledge mutable image tags
+  and expanded the architecture limitations without changing behavior.
+
+### Findings
+
+- No graduation-blocking implementation or documentation defect was found.
+- The recurring macOS hidden `.pth` flag remains a documented portability
+  limitation with a verified workaround.
+- Container image tags expose intended versions but are not immutable digests.
+- Hosted CI does not perform the separate lockfile-freshness command.
+- The generic unexpected-error handler does not emit its own structured
+  diagnostic log.
+- Broader compatibility, hosted Docker validation, vulnerability scanning,
+  authentication, and production observability remain deferred enhancements.
+
+### Scope Notes
+
+- No source, test, dependency, lockfile, container, or workflow behavior was
+  changed.
+- Findings that do not block the approved starter kit were documented rather
+  than implemented.
+- Feature 9.3 remains unapproved and has not started.
+
+### Next Starting Point
+
+Review Feature 9.3 — Produce graduation, portfolio, demo, interview, and
+future-work materials. Do not begin Feature 9.3 without separate approval.
+
+## 2026-12-16 — Feature 9.3: Graduation and Portfolio Materials
+
+### Session Goal
+
+Turn the validated engineering evidence into accurate graduation, portfolio,
+demo, and interview material without overstating Forge's capabilities.
+
+### Work Completed
+
+- Wrote the final graduation summary with exact test, coverage, reuse,
+  container, and hosted-CI evidence.
+- Produced resume-ready bullets, a portfolio case-study outline, and a timed
+  three-to-five-minute demo plan.
+- Added model interview answers covering scope, architecture, packaging, uv,
+  configuration, logging, errors, coverage, containers, CI, reuse, and
+  tradeoffs.
+- Separated foundation hardening from derivative-application capabilities and
+  developer-convenience ideas so future work does not become current scope.
+- Added explicit evidence guardrails that distinguish supported claims from
+  production deployment, universal portability, complete security, and AI
+  capability claims.
+- Marked portfolio and claim-preparation checklist items complete while leaving
+  personal understanding statements for the project owner.
+
+### Scope Notes
+
+- No application source, tests, dependencies, lockfile, container definition,
+  or workflow behavior changed.
+- Future improvements were documented only; none was implemented.
+- The project owner confirmed the three knowledge statements, completing
+  Feature 9.3 and all 31 planned features.
+- Final project graduation also requires fresh passing CI on the Step 9 pull
+  request and merge to `main`.
+
+### Next Starting Point
+
+Run final documentation checks, commit and push the Step 9 branch, open the
+pull request, require fresh passing hosted CI, merge to `main`, and synchronize
+the local repository.

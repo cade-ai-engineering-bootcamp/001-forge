@@ -1061,3 +1061,119 @@ advantages, and delete temporary resources afterward.
 - Continue beyond startup through quality and container checks.
 - State exactly what the evidence proves and does not prove.
 - Clean up explicit temporary targets and verify their removal.
+
+## Graduation Validation as Evidence
+
+### Simple Explanation
+
+A final review is like checking every part of a finished bicycle before calling
+it ready: the brakes, wheels, frame, and instructions must all work together.
+One successful test cannot stand in for the rest of the checklist.
+
+### Why It Exists
+
+Individual features can pass when they are built while the surrounding machine
+changes later. A graduation validation reruns the supported workflows from one
+identified source commit and separates product failures from host, network, or
+tooling friction.
+
+### Professional Use
+
+Teams preserve commands, versions, outputs, retries, and cleanup evidence in a
+review record. They explain environmental failures instead of hiding them and
+rerun the unchanged acceptance check after the dependency becomes available.
+
+### Common Mistakes
+
+- Treating a tool startup failure as proof that application code is broken
+- Omitting the source commit or host conditions from the evidence
+- Recording only the successful retry and hiding the initial failure
+- Changing a check merely to make the final report green
+- Assuming a unit-test pass proves HTTP, container, or clean-room behavior
+- Leaving temporary environments or container resources after validation
+
+### Best Practices
+
+- Validate one identified source state across every supported boundary.
+- Preserve exact expected outputs, counts, versions, and coverage results.
+- Diagnose environmental failures before modifying project code.
+- Allow a bounded retry only after the failed external dependency is understood.
+- Keep unresolved findings visible for the engineering-readiness review.
+- Require the final pull request to produce fresh hosted CI evidence.
+
+## Engineering Readiness Reviews and Finding Classification
+
+### Simple Explanation
+
+A test answers whether one expected behavior works. A readiness review asks a
+bigger question: whether the whole project is understandable, safe enough for
+its stated job, honest about its limits, and ready for someone else to use.
+
+### Why It Exists
+
+Green checks can coexist with unclear boundaries, hidden security assumptions,
+mutable build inputs, inaccurate instructions, or unsupported claims. A final
+audit connects implementation evidence to architecture and operating promises.
+
+### Professional Use
+
+Teams inspect code, configuration, artifacts, workflows, documentation, and
+history together. They classify findings before acting so a real defect is not
+minimized and an optional enhancement is not allowed to derail delivery.
+
+### Common Mistakes
+
+- Treating every missing enterprise feature as a release-blocking defect
+- Treating every passing test as proof that security and documentation are done
+- Hiding a limitation because a workaround exists
+- Mixing future improvements into the audit implementation
+- Claiming that version tags provide the immutability of content digests
+- Confusing safe client errors with sufficient internal diagnostics
+
+### Best Practices
+
+- Compare implemented dependency direction with the architecture diagram.
+- Trace secrets through configuration, logging, errors, Git, and artifacts.
+- Check both positive controls and explicitly unsupported capabilities.
+- Classify each finding as a defect, known limitation, or deferred enhancement.
+- Record why a limitation does or does not block the stated use case.
+- Keep evidence-based future work separate from the completed scope.
+
+## Evidence-Based Portfolio Claims
+
+### Simple Explanation
+
+A portfolio claim is like a label on a science project: it should say exactly
+what was built and measured, not what might be possible someday.
+
+### Why It Exists
+
+Strong engineering work can lose credibility when a resume, demo, or interview
+turns a local test into a universal guarantee. Evidence boundaries make a claim
+both more trustworthy and easier to defend under detailed questions.
+
+### Professional Use
+
+Teams connect public claims to source commits, automated checks, measured
+environments, and documented limitations. They distinguish a tested control
+from a deployed service and a reusable foundation from a completed product.
+
+### Common Mistakes
+
+- Calling a local container image a production deployment
+- Presenting one host's timing as a universal performance guarantee
+- Treating 100% coverage as proof that no bugs or security issues exist
+- Listing deferred authentication, observability, or AI integration as current
+  features
+- Hiding known limitations during a demo or interview
+- Memorizing tool names without understanding their separate responsibilities
+
+### Best Practices
+
+- Preserve exact counts, versions, platforms, commands, and observed results.
+- State the scope and exclusions before presenting technical depth.
+- Pair every impressive metric with what it does and does not prove.
+- Use limitations to demonstrate judgment rather than disguising them.
+- Separate foundation improvements from derivative product features.
+- Require the project owner to explain the architecture and dependencies in
+  their own words before claiming graduation.
