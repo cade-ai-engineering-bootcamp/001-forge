@@ -16,11 +16,11 @@ specific AI or business logic.
 - **Estimated duration:** 1 week
 - **Estimated focused time:** 11–12 hours
 - **Estimated work sessions:** 6–7
-- **Overall progress:** 90% (28 of 31 features complete)
+- **Overall progress:** 94% (29 of 31 features complete)
 - **Completed steps:** Step 0 — Planning and Governance; Step 1 — Python Project Foundation; Step 2 — Local Quality and Test Harness; Step 3 — Typed Configuration and Secret Safety; Step 4 — Structured Logging and Error Conventions; Step 5 — FastAPI-Ready Application Boundary; Step 6 — Containerization; Step 7 — Continuous Integration; Step 8 — Documentation and Reuse Validation
 - **Current step:** Step 9 — Graduation Review
-- **Current feature:** Feature 9.1 — Run the complete functional and quality validation suite
-- **Estimated remaining focused time:** Approximately 45 minutes
+- **Current feature:** Feature 9.2 — Review architecture, security, reliability, portability, and documentation
+- **Estimated remaining focused time:** Approximately 30 minutes
 
 ## Completed Work
 
@@ -55,11 +55,13 @@ specific AI or business logic.
 - [x] Completed the operator-facing README and troubleshooting guide.
 - [x] Completed the architecture overview and audited all decision records.
 - [x] Passed a timed clean-room reuse trial in 1 minute 58 seconds.
+- [x] Passed the complete local, HTTP, container, clean-room, and hosted-CI
+  graduation validation suite.
 
 ## Remaining Work
 
 - [ ] Complete Step 9 and the graduation review.
-- [ ] Verify all local, container, and CI quality gates.
+- [x] Verify all local, container, and CI quality gates.
 - [x] Demonstrate that a new project can start from Forge in under 10 minutes.
 
 ## Scope-Control Rules
@@ -739,7 +741,7 @@ documentation quality, or understanding.
 
 ### Features
 
-- [ ] **9.1** Run the complete functional and quality validation suite.
+- [x] **9.1** Run the complete functional and quality validation suite.
 - [ ] **9.2** Review architecture, security, reliability, portability, and documentation.
 - [ ] **9.3** Produce graduation, portfolio, demo, interview, and future-work materials.
 
@@ -788,15 +790,15 @@ project owner can explain every major design decision.
 - [ ] I understand every major file.
 - [ ] I can explain the architecture.
 - [ ] I can justify the dependency choices.
-- [ ] A clean environment can run `uv sync --frozen`.
-- [ ] Formatting, linting, and type checks pass.
-- [ ] Unit and integration tests pass.
-- [ ] Coverage meets the agreed threshold.
+- [x] A clean environment can run `uv sync --frozen`.
+- [x] Formatting, linting, and type checks pass.
+- [x] Unit and integration tests pass.
+- [x] Coverage meets the agreed threshold.
 - [ ] Secrets are not committed, logged, or included in images.
-- [ ] The Docker image builds and runs.
-- [ ] Compose starts the service.
-- [ ] GitHub CI passes.
-- [ ] A derivative project can begin in under 10 minutes.
+- [x] The Docker image builds and runs.
+- [x] Compose starts the service.
+- [x] GitHub CI passes.
+- [x] A derivative project can begin in under 10 minutes.
 - [ ] Documentation is complete and accurate.
 - [ ] Known limitations are recorded.
 - [ ] The repository is portfolio-ready.

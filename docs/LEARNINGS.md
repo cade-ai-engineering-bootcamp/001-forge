@@ -1061,3 +1061,42 @@ advantages, and delete temporary resources afterward.
 - Continue beyond startup through quality and container checks.
 - State exactly what the evidence proves and does not prove.
 - Clean up explicit temporary targets and verify their removal.
+
+## Graduation Validation as Evidence
+
+### Simple Explanation
+
+A final review is like checking every part of a finished bicycle before calling
+it ready: the brakes, wheels, frame, and instructions must all work together.
+One successful test cannot stand in for the rest of the checklist.
+
+### Why It Exists
+
+Individual features can pass when they are built while the surrounding machine
+changes later. A graduation validation reruns the supported workflows from one
+identified source commit and separates product failures from host, network, or
+tooling friction.
+
+### Professional Use
+
+Teams preserve commands, versions, outputs, retries, and cleanup evidence in a
+review record. They explain environmental failures instead of hiding them and
+rerun the unchanged acceptance check after the dependency becomes available.
+
+### Common Mistakes
+
+- Treating a tool startup failure as proof that application code is broken
+- Omitting the source commit or host conditions from the evidence
+- Recording only the successful retry and hiding the initial failure
+- Changing a check merely to make the final report green
+- Assuming a unit-test pass proves HTTP, container, or clean-room behavior
+- Leaving temporary environments or container resources after validation
+
+### Best Practices
+
+- Validate one identified source state across every supported boundary.
+- Preserve exact expected outputs, counts, versions, and coverage results.
+- Diagnose environmental failures before modifying project code.
+- Allow a bounded retry only after the failed external dependency is understood.
+- Keep unresolved findings visible for the engineering-readiness review.
+- Require the final pull request to produce fresh hosted CI evidence.

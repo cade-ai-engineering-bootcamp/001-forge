@@ -1114,3 +1114,54 @@ container check.
 Review Feature 9.1 — Run the complete functional and quality validation suite.
 Create the Step 9 branch only after Step 8 is reviewed and merged. Do not begin
 Feature 9.1 without separate approval.
+
+## 2026-12-16 — Feature 9.1: Complete Validation Suite
+
+### Session Goal
+
+Revalidate the finished Forge foundation across every required execution
+boundary and preserve evidence suitable for the final graduation decision.
+
+### Work Completed
+
+- Verified uv 0.12.3, Python 3.14.7, lockfile freshness, and frozen dependency
+  synchronization.
+- Passed Black, Ruff, MyPy, 43 tests, and the 90% coverage gate with measured
+  coverage of 100%.
+- Started the local ASGI entry point, received the exact health response and
+  HTTP 200, confirmed the access log, and shut the process down cleanly.
+- Validated Docker Engine 29.6.2, Docker Compose v5.3.1, the Compose model, and
+  every assertion in the container smoke test.
+- Exported the committed project to a temporary clean-room directory, used an
+  empty uv cache, installed all locked packages, imported Forge, and received a
+  healthy HTTP response.
+- Confirmed the latest `main` CI run passed for the exact reviewed source
+  commit.
+- Added `docs/GRADUATION_REVIEW.md` as the single evidence record for Step 9.
+
+### Friction and Resolution
+
+- The original `.venv` contained macOS-hidden `.pth` files. Applied the
+  existing documented `chflags -R nohidden .venv` repair and reran the import
+  and full test gate successfully. The flag recurred during the final combined
+  gate sequence; applying the same documented repair immediately before Pytest
+  again produced 43 passing tests with 100% coverage.
+- Docker Desktop initially required its normal macOS administrator approval
+  before the daemon became available.
+- The first container build timed out resolving `docker/dockerfile:1`. Pulled
+  that exact standard frontend directly, then used one smoke-test retry, which
+  passed without changing the project or weakening a check.
+- Removed the exact clean-room project and cache directories and confirmed that
+  the smoke-test container and network were absent.
+
+### Scope Notes
+
+- No application source, tests, dependencies, lockfile, container definition,
+  or workflow behavior changed.
+- The final Step 9 pull request must still supply a new hosted CI result.
+- Features 9.2 and 9.3 remain unapproved and have not started.
+
+### Next Starting Point
+
+Review Feature 9.2 — Audit architecture, security, reliability, portability,
+and documentation. Do not begin Feature 9.2 without separate approval.

@@ -56,5 +56,8 @@ and this project intends to follow [Semantic Versioning](https://semver.org/).
   current limitations, plus an indexed and audited decision record.
 - Timed clean-room reuse evidence demonstrating a healthy independent project
   in under 10 minutes, followed by complete local and container validation.
+- Graduation-review evidence covering reproducible setup, local quality gates,
+  the HTTP health flow, container security checks, clean-room reuse, and hosted
+  continuous integration.
 
 [Unreleased]: https://github.com/cade-ai-engineering-bootcamp/001-forge/commits/main
